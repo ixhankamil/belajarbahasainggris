@@ -1,0 +1,50 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Modul Bahasa Inggris</title>
+<meta name="claude:search" content="Modul belajar bahasa Inggris berisi 32 lesson. Pembaca memilih lesson, membaca halaman buku, dan memutar audio. Tampilan biru tua dan merah dengan daftar nomor lesson.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eefb,#0f1530);--card:light-dark(#fff,#1a2246);--ink:light-dark(#17205a,#e8ecff);--blue:#2438a8;--red:#d9261c;--sun:#ffb81f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{background:var(--blue);color:#fff;padding:24px 18px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto}
+nav b{display:block;font-size:30px;line-height:1.05;font-weight:800;margin-bottom:18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--card);color:var(--ink)}button:disabled{opacity:.35}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#g button{background:#ffffff1f;color:#fff;padding:12px 0}#g button.w{grid-column:1/-1}#g button[aria-current=true]{background:var(--sun);color:#17205a;font-weight:800}
+main{padding:24px 16px 150px;width:100%;max-width:820px;margin:auto}
+.hero{background:var(--red);color:#fff;border-radius:24px 24px 24px 4px;padding:28px;margin-bottom:24px}h1{margin:0;font-size:clamp(34px,7vw,64px);font-weight:800;line-height:1}.hero p{margin:8px 0 0}
+.track{height:8px;background:#0004;border-radius:9px;margin-top:18px}#bar{height:100%;background:var(--sun);border-radius:9px}
+img{display:block;width:100%;height:auto;margin-bottom:20px;border-radius:8px;background:#fff;border:1px solid #2438a833}
+.dock{position:fixed;bottom:0;left:280px;right:0;background:var(--card);border-top:4px solid var(--sun);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;justify-content:center}
+audio{flex:1;min-width:0;max-width:520px}#s{font-size:13px;flex:1;max-width:520px;text-align:center}#t{display:none}
+@media(max-width:760px){.wrap{display:block}nav{position:static;height:auto}#g{display:none;grid-template-columns:repeat(5,1fr)}nav.open #g{display:grid}nav b{margin:0 0 12px}#t{display:block}.dock{left:0}}
+select{font:inherit;padding:8px;border-radius:10px;max-width:180px}.dock{flex-wrap:wrap}#s:empty{display:none}@media(max-width:760px){audio{order:-1;flex:1 1 100%}main{padding-bottom:220px}}
+</style></head><body><div class="wrap"><nav id="nav"><b>Belajar Bahasa Inggris</b><button id="t" aria-expanded="false">Pilih lesson</button><div id="g" style="margin-top:8px"></div></nav>
+<main><div class="hero"><h1 id="h"></h1><p id="i"></p><div class="track"><div id="bar"></div></div></div><div id="c"></div></main></div>
+<div class="dock"><button id="p">Sebelumnya</button><select id="q" aria-label="Pilih bagian audio" hidden></select><audio id="a" controls preload="metadata"></audio><div id="s" hidden></div><button id="n">Berikutnya</button></div><script>
+const S=[["Sampul", 1, 1, ""], ["Lesson 1", 2, 5, "audio/lesson-01.mp3"], ["Lesson 2", 6, 8, "audio/lesson-02.mp3"], ["Lesson 3", 9, 11, "audio/lesson-03.mp3"], ["Lesson 4", 12, 15, "audio/lesson-04.mp3"], ["Lesson 5", 16, 20, "audio/lesson-05.mp3"], ["Lesson 6", 21, 25, "audio/lesson-06.mp3"], ["Lesson 7", 26, 29, "audio/lesson-07.mp3"], ["Lesson 8", 30, 32, "audio/lesson-08.mp3"], ["Lesson 9", 33, 35, "audio/lesson-09.mp3"], ["Lesson 10", 36, 38, "audio/lesson-10.mp3"], ["Lesson 11", 39, 42, "audio/lesson-11.mp3"], ["Lesson 12", 43, 45, "audio/lesson-12.mp3"], ["Lesson 13", 46, 50, "audio/lesson-13.mp3"], ["Lesson 14", 51, 55, "audio/lesson-14.mp3"], ["Lesson 15", 56, 60, "audio/lesson-15.mp3"], ["Lesson 16", 61, 65, "audio/lesson-16.mp3"], ["Lesson 17", 66, 68, "audio/lesson-17.mp3"], ["Lesson 18", 69, 71, "audio/lesson-18.mp3"], ["Lesson 19", 72, 76, "audio/lesson-19.mp3"], ["Lesson 20", 77, 80, "audio/lesson-20.mp3"], ["Lesson 21", 81, 84, "audio/lesson-21.mp3"], ["Lesson 22", 85, 88, "audio/lesson-22.mp3"], ["Lesson 23", 89, 93, "audio/lesson-23.mp3"], ["Lesson 24", 94, 98, "audio/lesson-24.mp3"], ["Lesson 25", 99, 103, "audio/lesson-25.mp3"], ["Lesson 26", 104, 109, "audio/lesson-26.mp3"], ["Lesson 27", 110, 113, "audio/lesson-27.mp3"], ["Lesson 28", 114, 117, "audio/lesson-28.mp3"], ["Lesson 29", 118, 121, "audio/lesson-29.mp3"], ["Lesson 30", 122, 125, "audio/lesson-30.mp3"], ["Lesson 31", 126, 130, "audio/lesson-31.mp3"], ["Lesson 32", 131, 140, "audio/lesson-32.mp3"], ["Penutup & Referensi", 141, 143, ""]],$=i=>document.getElementById(i);let k=0;
+const B=S.map((x,i)=>{const b=document.createElement("button");b.textContent=x[3]?i:x[0];b.setAttribute("aria-label",x[0]);if(!x[3])b.className="w";b.onclick=()=>{show(i);menu(false)};return $("g").appendChild(b)});
+function menu(o){$("nav").classList.toggle("open",o);$("t").setAttribute("aria-expanded",o)}
+$("t").onclick=()=>menu(!$("nav").classList.contains("open"));
+function show(i){k=Math.max(0,Math.min(S.length-1,i||0));const [t,f,l,au]=S[k];B.forEach((b,j)=>b.setAttribute("aria-current",j==k));
+$("h").textContent=t;$("i").textContent=f==l?"Halaman "+f:"Halaman "+f+" sampai "+l;$("bar").style.width=(k+1)/S.length*100+"%";
+tracks(k);
+let h="";for(let n=f;n<=l;n++)h+=`<img src="halaman/h-${String(n).padStart(3,"0")}.jpg" width="769" height="1181" loading="lazy" alt="${t}, halaman ${n}">`;
+$("c").innerHTML=h;$("p").disabled=!k;$("n").disabled=k==S.length-1;try{history.replaceState(null,"","#l"+k)}catch(e){}scrollTo(0,0)}
+const SB="https://qvvyxrqtxmrlbbcoupfm.supabase.co",KEY="sb_publishable_cA_AxEKCPZEfDRZlR-QUGg_e52srcSc";
+let T=[],req=0;
+const rank=n=>(/pengantar/i.test(n)?"0":"1")+n.replace(/^LESSON_\d+_/i,"").split("-")[0].padStart(3," ")+n;
+function note(m){$("a").hidden=true;$("q").hidden=true;$("s").hidden=false;$("s").textContent=m}
+function play(j,go){const f=T[j];if(!f)return;$("q").value=j;$("a").hidden=false;$("s").hidden=true;
+$("a").src=SB+"/storage/v1/object/public/audio/"+f.dir+"/"+encodeURIComponent(f.name);if(go)$("a").play().catch(()=>{})}
+async function tracks(i){const my=++req;T=[];$("a").pause();$("a").removeAttribute("src");$("a").load();$("q").innerHTML="";
+if(!S[i][3]){note("");return}note("Memuat audio…");const dir="lesson-"+String(i).padStart(2,"0");
+try{const r=await fetch(SB+"/storage/v1/object/list/audio",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({prefix:dir,limit:100,offset:0})});
+if(!r.ok)throw 0;const d=await r.json();if(my!=req)return;
+T=d.filter(f=>/\.(mp3|m4a|wav|ogg)$/i.test(f.name)).map(f=>({dir,name:f.name})).sort((x,y)=>rank(x.name).localeCompare(rank(y.name),"en",{numeric:true}));
+if(!T.length){note("Audio belum tersedia");return}
+T.forEach((f,j)=>$("q").add(new Option(f.name.replace(/\.\w+$/,"").replace(/-?teguhhandokocom.*|-General.*/i,"").replace(/[_-]+/g," "),j)));
+$("q").hidden=false;play(0)}catch(e){if(my==req)note("Audio gagal dimuat. Periksa koneksi dan pengaturan Supabase.")}}
+$("q").onchange=e=>play(+e.target.value,true);
+$("a").onended=()=>{const j=+$("q").value+1;if(j<T.length)play(j,true)};
+$("a").onerror=()=>{if($("a").getAttribute("src"))$("s").hidden=false,$("s").textContent="File audio tidak bisa diputar"};
+$("p").onclick=()=>show(k-1);$("n").onclick=()=>show(k+1);onhashchange=()=>show(+location.hash.slice(2));
+show(+location.hash.slice(2));
+</script></body></html>
